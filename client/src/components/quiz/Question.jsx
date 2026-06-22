@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
 import axios from "axios";
+import { API_BASE } from "../../config/api";
 import {
   Book,
   Funnel,
@@ -25,7 +26,7 @@ const Questions = () => {
 
   useEffect(() => {
     axios
-      .get("http://localhost:8000/questions")
+      .get(`${API_BASE}/questions`)
       .then((response) => {
         const list = response.data || [];
         setQuestions(list);

@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import axios from "axios";
+import { API_BASE } from "../../config/api";
 import {
   ArrowRight,
   CheckCircle,
@@ -28,7 +29,7 @@ const QuizComponent = () => {
     const fetchQuestions = async () => {
       try {
         setLoading(true);
-        const { data } = await axios.get("http://localhost:8000/questions");
+        const { data } = await axios.get(`${API_BASE}/questions`);
         const filteredQuestions = data.filter(
           (q) => q.questionType === "MCQ" && q.options?.length > 0
         );

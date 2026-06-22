@@ -16,11 +16,32 @@ import test from "./routes/test.js";
 import messageRoutes from "./routes/messageRoutes.js";
 
 const app = express();
+
+const allowedOrigins = [
+  ...(process.env.CLIENT_URL || "").split(",").map((url) => url.trim()),
+  "http://localhost:3000",
+].filter(Boolean);
+
 app.use(morgan("dev"));
 app.use(express.json({ limit: "30mb", extended: true }));
 app.use(express.urlencoded({ limit: "30mb", extended: true }));
-app.use(cors());
+app.use(
+  cors({
+    origin(origin, callback) {
+      if (!origin || allowedOrigins.includes(origin)) {
+        callback(null, true);
+      } else {
+        callback(new Error("Not allowed by CORS"));
+      }
+    },
+    credentials: true,
+  })
+);
 app.use("/uploads", express.static(path.join(__dirname, "uploads")));
+
+app.get("/health", (_req, res) => {
+  res.json({ status: "ok" });
+});
 
 app.use("/users", userRouter);
 app.use("/questions", questionRouter);
@@ -31,7 +52,7 @@ app.use("/messages", messageRoutes);
 
 
 const MONGODB_URL = process.env.MONGODB_URL || "mongodb://127.0.0.1:27017/virtualQuestion";
-const port = 8000;
+const port = process.env.PORT || 8000;
 
 mongoose
   .connect(MONGODB_URL)

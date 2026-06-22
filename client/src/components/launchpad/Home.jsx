@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { useSelector } from "react-redux";
 import axios from "axios";
+import { API_BASE } from "../../config/api";
 import {
   ArrowRight,
   BarChartLine,
@@ -57,7 +58,7 @@ const Home = () => {
     if (!userId) return;
 
     axios
-      .get(`http://localhost:8000/test/${userId}/alltests`)
+      .get(`${API_BASE}/test/${userId}/alltests`)
       .then((res) => {
         const results = res.data || [];
         const totalCorrect = results.reduce((sum, r) => sum + r.correctAnswers, 0);

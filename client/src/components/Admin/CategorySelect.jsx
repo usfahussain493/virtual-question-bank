@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useState } from "react";
+import { API_BASE } from "../../config/api";
 
-const API = "http://localhost:8000/categories";
+const API = `${API_BASE}/categories`;
 
 const CategorySelect = ({ value, onChange, required = true }) => {
   const [categories, setCategories] = useState([]);

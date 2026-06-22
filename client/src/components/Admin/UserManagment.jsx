@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
+import { API_BASE } from "../../config/api";
 
 const UserManagment = () => {
   const [users, setUsers] = useState([]);
@@ -11,7 +12,7 @@ const UserManagment = () => {
     setLoading(true);
     try {
       const response = await axios.get(
-        `http://localhost:8000/users?page=${pageNum}&limit=10`
+        `${API_BASE}/users?page=${pageNum}&limit=10`
       );
       const newUsers = response.data;
 
@@ -35,7 +36,7 @@ const UserManagment = () => {
   // Handle role change
   const handleRoleChange = async (userId, newRole) => {
     try {
-      await axios.patch("http://localhost:8000/users/role", {
+      await axios.patch(`${API_BASE}/users/role`, {
         userId,
         newRole,
       });
@@ -49,7 +50,7 @@ const UserManagment = () => {
   // Handle user deletion
   const handleDeleteUser = async (userId) => {                  
     try {
-      await axios.delete(`http://localhost:8000/users/${userId}`);
+      await axios.delete(`${API_BASE}/users/${userId}`);
       alert("User deleted successfully");
       fetchUsers(page); // Refresh user list
     } catch (error) {

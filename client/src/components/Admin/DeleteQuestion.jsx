@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
+import { API_BASE } from "../../config/api";
 import { useNavigate } from "react-router-dom";
 
 const DeleteQuestions = () => {
@@ -12,7 +13,7 @@ const DeleteQuestions = () => {
   useEffect(() => {
     const fetchQuestions = async () => {
       try {
-        const response = await axios.get("http://localhost:8000/questions");
+        const response = await axios.get(`${API_BASE}/questions`);
         setQuestions(response.data);
       } catch (error) {
         setError("Failed to load questions.");
@@ -28,7 +29,7 @@ const DeleteQuestions = () => {
   // Handle delete question
   const handleDelete = async (id) => {
     try {
-      await axios.delete(`http://localhost:8000/questions/${id}`);
+      await axios.delete(`${API_BASE}/questions/${id}`);
       setQuestions((prev) => prev.filter((question) => question._id !== id));
       alert("Question deleted successfully!");
     } catch (error) {

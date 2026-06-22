@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
 import axios from "axios";
+import { API_BASE } from "../../config/api";
 import { Doughnut, Bar, Bubble } from "react-chartjs-2";
 import {
   Chart as ChartJS,
@@ -62,7 +63,7 @@ const ExecutiveDashboard = () => {
       setLoading(true);
       try {
         const { data } = await axios.get(
-          `http://localhost:8000/test/dashboard/stats?range=${dateRange}`
+          `${API_BASE}/test/dashboard/stats?range=${dateRange}`
         );
         setStats(data);
       } catch (error) {

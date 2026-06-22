@@ -2,6 +2,7 @@ import React, { useEffect, useState, useMemo } from "react";
 import { Doughnut } from "react-chartjs-2";
 import { Chart as ChartJS, ArcElement, Tooltip, Legend } from "chart.js";
 import { useParams } from "react-router-dom";
+import { API_BASE } from "../../config/api";
 
 ChartJS.register(ArcElement, Tooltip, Legend);
 
@@ -16,7 +17,7 @@ const AdminAnalytics = () => {
       try {
         setLoading(true); // Show loading indicator
         const response = await fetch(
-          `http://localhost:8000/test/${userId}/alltests`
+          `${API_BASE}/test/${userId}/alltests`
         );
 
         if (!response.ok) {

@@ -1,4 +1,4 @@
-const API_BASE = "http://localhost:8000";
+import { API_BASE } from "../config/api";
 
 export function getProfileImageUrl(user, fallback = null) {
   if (user?.profilePicture) {

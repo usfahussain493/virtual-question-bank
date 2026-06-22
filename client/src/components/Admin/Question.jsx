@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { API_BASE } from "../../config/api";
 import CategorySelect from "./CategorySelect";
 
 const Question = () => {
@@ -55,7 +56,7 @@ const Question = () => {
     }
 
     try {
-      const response = await fetch("http://localhost:8000/questions", {
+      const response = await fetch(`${API_BASE}/questions`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

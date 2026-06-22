@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Bar } from "react-chartjs-2";
 import axios from "axios";
+import { API_BASE } from "../../config/api";
 import { BarChartLine } from "react-bootstrap-icons";
 import {
   Chart as ChartJS,
@@ -35,7 +36,7 @@ const AllTestsChart = ({ userId }) => {
     }
 
     axios
-      .get(`http://localhost:8000/test/${userId}/alltests`)
+      .get(`${API_BASE}/test/${userId}/alltests`)
       .then((res) => {
         const results = res.data || [];
         if (!results.length) {

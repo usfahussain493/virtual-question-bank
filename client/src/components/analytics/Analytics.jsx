@@ -9,6 +9,7 @@ import {
   JournalCheck,
   XCircle,
 } from "react-bootstrap-icons";
+import { API_BASE } from "../../config/api";
 import { HOME_CHART } from "../charts/chartTheme";
 
 ChartJS.register(ArcElement, Tooltip, Legend);
@@ -47,7 +48,7 @@ const AnalyticsPage = () => {
       try {
         setLoading(true);
         const response = await fetch(
-          `http://localhost:8000/test/${userD}/alltests`
+          `${API_BASE}/test/${userD}/alltests`
         );
 
         if (!response.ok) {

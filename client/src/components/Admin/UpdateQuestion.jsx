@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
+import { API_BASE } from "../../config/api";
 import CategorySelect from "./CategorySelect";
 
 const Question = () => {
@@ -26,7 +27,7 @@ const Question = () => {
 
   useEffect(() => {
     axios
-      .get("http://localhost:8000/questions")
+      .get(`${API_BASE}/questions`)
       .then((response) => {
         setQuestions(response.data);
       })
@@ -60,8 +61,8 @@ const Question = () => {
     }
 
     const url = isUpdating
-      ? `http://localhost:8000/questions/${selectedQuestion._id}`
-      : "http://localhost:8000/questions";
+      ? `${API_BASE}/questions/${selectedQuestion._id}`
+      : `${API_BASE}/questions`;
     const method = isUpdating ? "PATCH" : "POST";
 
     try {
@@ -83,7 +84,7 @@ const Question = () => {
         setSelectedQuestion(null); // Clear selected question
         event.target.reset();
         // Fetch updated list of questions
-        const result = await axios.get("http://localhost:8000/questions");
+        const result = await axios.get(`${API_BASE}/questions`);
         setQuestions(result.data);
       } else {
         setError("Failed to add or update question.");

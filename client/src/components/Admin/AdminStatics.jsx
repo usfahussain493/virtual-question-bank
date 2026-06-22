@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
+import { API_BASE } from "../../config/api";
 import { useNavigate } from "react-router-dom";
 
 const AdminStatics = () => {
@@ -14,7 +15,7 @@ const AdminStatics = () => {
     setLoading(true);
     try {
       const response = await axios.get(
-        `http://localhost:8000/users?page=${pageNum}&limit=10`
+        `${API_BASE}/users?page=${pageNum}&limit=10`
       );
       const newUsers = response.data;
 
